@@ -1,112 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b09">
-  <meta name="description" content="Aazim | VORTEX creator, web developer and technology enthusiast.">
-  <title>Aazim | VORTEX</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#080b09;--panel:#101612;--panel2:#141c17;--green:#8cff9b;--muted:#9ba99e;--line:#26372b;--white:#edf5ef;--red:#ff6c78}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;scroll-padding-top:88px}
-    body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--white);line-height:1.65}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1120px,90%);margin:auto}
-    .topbar{position:sticky;top:0;z-index:20;background:#080b09eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-    nav{height:76px;display:flex;align-items:center;justify-content:space-between}
-    .brand{font-weight:700;font-size:1.35rem;letter-spacing:.08em}.brand span{color:var(--green)}
-    .navlinks{display:flex;gap:28px;color:var(--muted);font-size:.92rem}.navlinks a:hover{color:var(--green)}
-    .menu{display:none;background:none;border:1px solid var(--line);color:var(--white);padding:8px 12px;font:inherit}
-    .hero{min-height:590px;display:grid;align-items:center;padding:95px 0 80px;position:relative;overflow:hidden}
-    .hero:before{content:"";position:absolute;width:520px;height:520px;border:1px solid #8cff9b12;border-radius:50%;right:-140px;top:20px;box-shadow:0 0 0 55px #8cff9b08,0 0 0 110px #8cff9b05;pointer-events:none}
-    .eyebrow,.mono{font-family:'DM Mono',monospace;color:var(--green);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}
-    h1{font-size:clamp(3rem,8vw,6.5rem);line-height:.98;letter-spacing:-.065em;margin:22px 0;max-width:850px}
-    h1 span{color:var(--green)}
-    .hero p{max-width:620px;color:var(--muted);font-size:1.1rem}
-    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border:1px solid var(--green);color:var(--green);font-weight:600;transition:.2s}
-    .btn.primary{background:var(--green);color:#071009}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #8cff9b20}
-    section{padding:86px 0;border-top:1px solid var(--line)}
-    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
-    h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;line-height:1.1}
-    .section-head p{color:var(--muted);max-width:430px}
-    .about-grid{display:grid;grid-template-columns:260px 1fr;gap:42px;align-items:center}
-    .portrait{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);background:var(--panel)}
-    .about-copy p{color:var(--muted);margin:14px 0}
-    .tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
-    .tag{border:1px solid var(--line);padding:7px 11px;color:#c8d4cb;font: .78rem 'DM Mono',monospace}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .card{background:var(--panel);border:1px solid var(--line);padding:25px;min-height:220px;display:flex;flex-direction:column;transition:.2s}
-    .card:hover{border-color:#8cff9b80;transform:translateY(-4px)}
-    .card .number{font: .75rem 'DM Mono',monospace;color:var(--green)}
-    .card h3{font-size:1.35rem;margin:24px 0 8px}
-    .card p{color:var(--muted);font-size:.95rem}
-    .card a{margin-top:auto;padding-top:22px;color:var(--green);font: .8rem 'DM Mono',monospace}
-    .contact{background:var(--panel);border:1px solid var(--line);padding:34px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .contact p{color:var(--muted);margin-top:8px}
-    footer{padding:28px 0;color:var(--muted);font: .76rem 'DM Mono',monospace;display:flex;justify-content:space-between;gap:16px}
-    @media(max-width:760px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;padding:20px 5%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;gap:16px}.navlinks.open{display:flex}.menu{display:block}.hero{min-height:520px;padding:80px 0}.about-grid{grid-template-columns:1fr;gap:24px}.portrait{max-width:220px}.cards{grid-template-columns:1fr}.section-head,.contact{align-items:flex-start;flex-direction:column}section{padding:66px 0}footer{flex-direction:column}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b09">
+<title>VORTEX | Digital Ecosystem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b09;--panel:#101612;--panel2:#141c17;--green:#8cff9b;--muted:#9ba99e;--line:#26372b;--white:#edf5ef}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--white);line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#080b09ed;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:700;font-size:1.35rem;letter-spacing:.1em}.brand span{color:var(--green)}.navlinks{display:flex;gap:28px;color:var(--muted);font-size:.92rem}.navlinks a:hover{color:var(--green)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--white);padding:8px 12px}
+.eyebrow,.mono{font: .78rem 'DM Mono',monospace;color:var(--green);letter-spacing:.13em;text-transform:uppercase}.hero{min-height:500px;display:flex;align-items:center;padding:90px 0;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid #8cff9b20;border-radius:50%;right:-60px;top:30px;box-shadow:0 0 0 50px #8cff9b08,0 0 0 100px #8cff9b05;pointer-events:none}h1{font-size:clamp(3rem,8vw,6rem);line-height:.98;letter-spacing:-.065em;margin:22px 0;max-width:800px}h1 span{color:var(--green)}.hero p{max-width:620px;color:var(--muted);font-size:1.08rem}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border:1px solid var(--green);color:var(--green);font-weight:600;cursor:pointer;background:transparent;transition:.2s}.btn.primary{background:var(--green);color:#071009}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px #8cff9b20}
+section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;line-height:1.1}.section-head p{max-width:430px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{position:relative;isolation:isolate;overflow:hidden;min-height:320px;background:linear-gradient(145deg,#121a15,#0c110e 70%);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}.card:hover{border-color:#8cff9b80;transform:translateY(-5px)}.card-copy{position:relative;z-index:2;max-width:72%}.card .number{font: .72rem 'DM Mono',monospace;color:var(--green);letter-spacing:.12em}.card h3{font-size:1.55rem;margin:18px 0 8px}.card p{font-size:.92rem;color:var(--muted)}.card-action{margin-top:auto;padding-top:25px;display:flex;align-items:center;gap:9px;color:var(--green);font: .78rem 'DM Mono',monospace;letter-spacing:.06em;position:relative;z-index:3}.card-action button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}.card-action:hover{color:#d2ffd8}
+.visual{position:absolute;right:5px;top:52px;width:150px;height:155px;display:grid;place-items:center;perspective:700px;pointer-events:none}.cube{position:relative;width:82px;height:82px;transform-style:preserve-3d;transform:rotateX(-28deg) rotateY(38deg);animation:spin 13s linear infinite}.cube i{position:absolute;inset:0;border:1px solid #a2ffb4;background:linear-gradient(135deg,#8cff9b25,#8cff9b04);box-shadow:inset 0 0 22px #8cff9b14,0 0 20px #8cff9b12}.cube i:nth-child(1){transform:translateZ(41px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(41px)}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(41px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(41px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(41px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(41px)}
+.chat3d{width:110px;height:78px;border:1px solid #8cff9b;background:linear-gradient(145deg,#8cff9b30,#14251a);border-radius:20px;transform:rotateY(-22deg) rotateX(15deg);box-shadow:14px 15px 0 #1b3a25,0 0 35px #8cff9b24;position:relative;animation:float 5s ease-in-out infinite}.chat3d:after{content:"";position:absolute;bottom:-13px;left:22px;width:23px;height:23px;background:#173221;border-left:1px solid #8cff9b;border-bottom:1px solid #8cff9b;transform:skewY(-35deg) rotate(-15deg)}.dots{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px}.dots b{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #8cff9b}
+.orb{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#effff1 0,#8cff9b 8%,#2a7540 28%,#101d14 63%,#080b09 75%);box-shadow:inset -15px -17px 25px #000a,0 0 35px #8cff9b35;position:relative;animation:float 5s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:-19px -34px;border:1px solid #8cff9b90;border-radius:50%;transform:rotate(-28deg) rotateX(65deg)}.orb:after{inset:-30px -15px;transform:rotate(52deg) rotateX(68deg);border-color:#8cff9b50}
+@keyframes spin{to{transform:rotateX(332deg) rotateY(398deg)}}@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.about{display:grid;grid-template-columns:220px 1fr;gap:35px;align-items:center}.portrait{width:100%;aspect-ratio:1;object-fit:cover;background:var(--panel);border:1px solid var(--line)}.about p{color:var(--muted);margin:12px 0}.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.tag{border:1px solid var(--line);padding:7px 11px;color:#c8d4cb;font: .75rem 'DM Mono',monospace}.contact{background:var(--panel);border:1px solid var(--line);padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}.contact p{color:var(--muted);margin-top:7px}footer{padding:25px 0;color:var(--muted);font: .75rem 'DM Mono',monospace;display:flex;justify-content:space-between;gap:15px}
+#appViewer{position:fixed;inset:0;z-index:1000;background:#080b09;display:none;flex-direction:column}#appViewer.active{display:flex}.viewerbar{height:58px;flex:0 0 58px;background:#0d130f;border-bottom:1px solid #26372b;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:15px}.viewerbrand{font: .8rem 'DM Mono',monospace;color:var(--green);letter-spacing:.1em}.viewercontrols{display:flex;gap:9px}.viewercontrols a,.viewercontrols button{font: .75rem 'DM Mono',monospace;color:#dce9df;background:#17221a;border:1px solid #314636;padding:8px 12px;cursor:pointer}.viewercontrols button:hover,.viewercontrols a:hover{border-color:var(--green);color:var(--green)}#appFrame{width:100%;height:calc(100dvh - 58px);border:0;background:#0b0e0c;flex:1}.viewerhint{display:none;color:#b6c6ba;background:#17221a;padding:10px 16px;font-size:13px;text-align:center}
+@media(max-width:800px){.cards{grid-template-columns:1fr}.card{min-height:275px}.visual{right:12px;top:38px;transform:scale(.9)}.card-copy{max-width:70%}.hero{min-height:440px}.about{grid-template-columns:1fr}.portrait{max-width:190px}.section-head,.contact{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;gap:14px}.navlinks.open{display:flex}.menu{display:block}.wrap{width:90%}.hero{padding:70px 0}.hero:after{right:-270px}.card{padding:20px;min-height:290px}.visual{right:-4px;transform:scale(.78)}.card-copy{max-width:75%}section{padding:60px 0}.viewerbar{padding:0 10px}.viewercontrols a,.viewercontrols button{padding:8px}.viewerbrand{font-size:.68rem}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="wrap">
-      <a class="brand" href="#home">VORTEX<span>.</span></a>
-      <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
-      <div class="navlinks" id="navLinks">
-        <a href="#about">About</a><a href="#work">My work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </header>
-  <main>
-    <section class="hero wrap" id="home" style="border:0">
-      <div>
-        <div class="eyebrow">Independent creator · VORTEX ecosystem</div>
-        <h1>Building ideas<br>into <span>digital experiences.</span></h1>
-        <p>I'm Aazim, a student and technology enthusiast exploring web development, creative software and AI-powered tools. Welcome to my corner of the internet.</p>
-        <div class="actions"><a class="btn primary" href="#work">Explore my work ↗</a><a class="btn" href="#contact">Get in touch</a></div>
-      </div>
-    </section>
-    <section id="about">
-      <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">01 / About</div><h2>A little about me.</h2></div></div>
-        <div class="about-grid">
-          <img class="portrait" src="./aazim%20cool.jfif" alt="Aazim profile photo" onerror="this.style.display='none'">
-          <div class="about-copy"><div class="mono">Curiosity → experiments → creation</div><p>I enjoy turning ideas into useful digital projects. My interests include interface design, programming, 3D creativity and learning how technology works.</p><p>VORTEX is the umbrella for the applications and experiments I'm building. This site is where I collect that work.</p><div class="tags"><span class="tag">WEB DEVELOPMENT</span><span class="tag">UI DESIGN</span><span class="tag">3D TOOLS</span><span class="tag">AI EXPLORATION</span></div></div>
-        </div>
-      </div>
-    </section>
-    <section id="work">
-      <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">02 / Selected projects</div><h2>Things I'm building.</h2></div><p>A growing collection of experiments and products from the VORTEX ecosystem.</p></div>
-        <div class="cards">
-          <article class="card"><div class="number">PROJECT / 001</div><h3>TEX 3D</h3><p>A browser-based space for exploring 3D creation, scenes and interactive ideas.</p><a href="https://vortexbk.github.io/tex.3d/" target="_blank" rel="noopener">VISIT PROJECT ↗</a></article>
-          <article class="card"><div class="number">PROJECT / 002</div><h3>TEX CHAT</h3><p>A dedicated chat experience in the VORTEX application family.</p><a href="#contact">MORE INFORMATION ↗</a></article>
-          <article class="card"><div class="number">PROJECT / 003</div><h3>TEX-AI</h3><p>An ongoing experiment in building a personal AI assistant and its interface.</p><a href="#contact">MORE INFORMATION ↗</a></article>
-        </div>
-      </div>
-    </section>
-    <section id="skills">
-      <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">03 / Interests</div><h2>Always learning.</h2></div><p>Tools and topics I'm exploring as I grow my skills.</p></div>
-        <div class="tags"><span class="tag">HTML & CSS</span><span class="tag">JAVASCRIPT</span><span class="tag">GITHUB</span><span class="tag">RESPONSIVE DESIGN</span><span class="tag">3D DESIGN</span><span class="tag">AI TOOLS</span><span class="tag">CREATIVE CODING</span></div>
-      </div>
-    </section>
-    <section id="contact">
-      <div class="wrap"><div class="contact"><div><div class="eyebrow">04 / Contact</div><h2>Have an idea?</h2><p>I'm always interested in learning, building and collaborating on creative projects.</p></div><a class="btn primary" href="https://github.com/vortexbk" target="_blank" rel="noopener">Find me on GitHub ↗</a></div></div>
-    </section>
-  </main>
-  <footer class="wrap"><span>© <span id="year"></span> VORTEX / AAZIM</span><span>DESIGNED TO KEEP BUILDING.</span></footer>
-  <script>
-    const menuBtn=document.getElementById('menuBtn');
-    const navLinks=document.getElementById('navLinks');
-    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
-    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
-    document.getElementById('year').textContent=new Date().getFullYear();
-  </script>
+<header><nav class="wrap"><a class="brand" href="#home">VORTEX<span>.</span></a><button class="menu" id="menuBtn" aria-expanded="false">MENU</button><div class="navlinks" id="navLinks"><a href="#about">About</a><a href="#apps">Applications</a><a href="#contact">Contact</a></div></nav></header>
+<main>
+<section class="hero wrap" id="home" style="border:0"><div><div class="eyebrow">THE VORTEX ECOSYSTEM</div><h1>Ideas become<br><span>digital worlds.</span></h1><p>A collection of tools and experiments built to explore creativity, communication and intelligent technology. One ecosystem. Different possibilities.</p><div class="actions"><a class="btn primary" href="#apps">Explore applications ↘</a><a class="btn" href="https://github.com/vortexbk" target="_blank" rel="noopener">GitHub ↗</a></div></div></section>
+<section id="apps"><div class="wrap"><div class="section-head"><div><div class="eyebrow">01 / Applications</div><h2>Enter the VORTEX.</h2></div><p>Choose an application. It opens in a full-screen workspace without leaving this website.</p></div>
+<div class="cards">
+<article class="card"><div class="visual"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="card-copy"><div class="number">APPLICATION / 01</div><h3>TEX 3D</h3><p>A creative 3D workspace for building scenes, objects and interactive experiences.</p></div><div class="card-action"><button data-app="3d">LAUNCH TEX 3D ↗</button></div></article>
+<article class="card"><div class="visual"><div class="chat3d"><div class="dots"><b></b><b></b><b></b></div></div></div><div class="card-copy"><div class="number">APPLICATION / 02</div><h3>TEX CHAT</h3><p>A dedicated space for real-time conversations, groups and sharing.</p></div><div class="card-action"><button data-app="chat">LAUNCH TEX CHAT ↗</button></div></article>
+<article class="card"><div class="visual"><div class="orb"></div></div><div class="card-copy"><div class="number">APPLICATION / 03</div><h3>TEX-AI</h3><p>Your AI workspace for asking questions, exploring ideas and creating.</p></div><div class="card-action"><button data-app="ai">LAUNCH TEX-AI ↗</button></div></article>
+</div></div></section>
+<section id="about"><div class="wrap"><div class="section-head"><div><div class="eyebrow">02 / About</div><h2>Built from curiosity.</h2></div></div><div class="about"><img class="portrait" src="./aazim%20cool.jfif" alt="Aazim" onerror="this.style.display='none'"><div><div class="mono">DESIGN · CODE · EXPERIMENT</div><p>VORTEX is the home for a growing collection of independent digital projects. Each application has its own purpose, while sharing one creative direction.</p><div class="tags"><span class="tag">WEB DEVELOPMENT</span><span class="tag">3D CREATION</span><span class="tag">AI EXPLORATION</span><span class="tag">PRODUCT DESIGN</span></div></div></div></div></section>
+<section id="contact"><div class="wrap"><div class="contact"><div><div class="eyebrow">03 / Connect</div><h2>Let's build something.</h2><p>Explore the projects and follow the development journey.</p></div><a class="btn primary" href="https://github.com/vortexbk" target="_blank" rel="noopener">VORTEX ON GITHUB ↗</a></div></div></section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> VORTEX ECOSYSTEM</span><span>KEEP CREATING.</span></footer>
+<div id="appViewer" aria-hidden="true"><div class="viewerbar"><div class="viewerbrand" id="viewerTitle">VORTEX / APPLICATION</div><div class="viewercontrols"><a id="openNewTab" href="#" target="_blank" rel="noopener">OPEN NEW TAB ↗</a><button id="closeViewer" type="button">← BACK TO VORTEX</button></div></div><div class="viewerhint" id="viewerHint">If this application does not load here, use OPEN NEW TAB.</div><iframe id="appFrame" title="VORTEX application" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<script>
+const apps={
+  "3d":{title:"VORTEX / TEX 3D",url:"https://vortexbk.github.io/tex.3d/"},
+  "chat":{title:"VORTEX / TEX CHAT",url:"https://vortexbk.github.io/tex-chat/"},
+  "ai":{title:"VORTEX / TEX-AI",url:"https://vortexbk.github.io/Tex-ai/"}
+};
+const viewer=document.getElementById('appViewer'),frame=document.getElementById('appFrame'),title=document.getElementById('viewerTitle'),openLink=document.getElementById('openNewTab');
+function openApp(key){const app=apps[key];if(!app)return;title.textContent=app.title;openLink.href=app.url;frame.src=app.url;viewer.classList.add('active');viewer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('viewerHint').style.display='none';}
+function closeApp(){viewer.classList.remove('active');viewer.setAttribute('aria-hidden','true');frame.src='about:blank';document.body.style.overflow='';}
+document.querySelectorAll('[data-app]').forEach(button=>button.addEventListener('click',()=>openApp(button.dataset.app)));
+document.getElementById('closeViewer').addEventListener('click',closeApp);
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&viewer.classList.contains('active'))closeApp();});
+frame.addEventListener('load',()=>{if(frame.src!=='about:blank')document.getElementById('viewerHint').style.display='block';});
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
