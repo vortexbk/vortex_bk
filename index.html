@@ -31,10 +31,51 @@ section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:fl
 #appFrame{position:absolute;inset:0;width:100%;height:100%;min-height:100%;border:0;display:block}
 #appViewer .viewerhint{position:absolute;z-index:6;top:58px;right:14px;max-width:300px;border:1px solid #314636;background:#0b120de8;border-radius:3px}
 @media(max-width:600px){#appViewer .viewerbar{top:8px;right:8px}#appViewer .viewercontrols a,#appViewer .viewercontrols button{font-size:.68rem;padding:8px 10px}}
+
+/* VORTEX cinematic spark intro */
+#vortexIntro{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#14251a 0%,#080d0a 48%,#030504 100%);transition:opacity .8s ease,visibility .8s ease}
+#vortexIntro.done{opacity:0;visibility:hidden;pointer-events:none}
+.intro-grid{position:absolute;inset:0;background-image:linear-gradient(#8cff9b0b 1px,transparent 1px),linear-gradient(90deg,#8cff9b0b 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse,black,transparent 72%);transform:perspective(500px) rotateX(58deg) scale(1.6);transform-origin:center 80%}
+.intro-core{position:relative;text-align:center;z-index:2;padding:30px}
+.intro-mark{font-size:clamp(3.5rem,12vw,8rem);font-weight:700;letter-spacing:-.09em;line-height:1;color:#effff1;text-shadow:0 0 28px #8cff9b55;animation:introRise 1s cubic-bezier(.2,.8,.2,1) both}
+.intro-mark span{color:var(--green)}
+.intro-sub{font: .75rem 'DM Mono',monospace;letter-spacing:.34em;color:#a6b9aa;margin-top:20px;animation:introRise 1s .2s both}
+.intro-line{height:1px;width:min(250px,60vw);margin:26px auto;background:linear-gradient(90deg,transparent,var(--green),transparent);transform-origin:center;animation:introLine 1.5s .3s both}
+.intro-enter{border:1px solid #8cff9b88;color:#dfffe4;background:#0d1710aa;padding:10px 18px;font: .7rem 'DM Mono',monospace;letter-spacing:.16em;cursor:pointer;animation:introRise .8s .45s both}
+.intro-enter:hover{background:var(--green);color:#071009}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#d9ffe0;box-shadow:0 0 9px 2px #8cff9b;animation:sparkDrift var(--dur,3s) ease-in-out infinite;opacity:0}
+@keyframes introRise{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes introLine{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes sparkDrift{0%{opacity:0;transform:translate3d(0,20px,0) scale(.4)}35%{opacity:.9}100%{opacity:0;transform:translate3d(var(--dx,25px),-100px,0) scale(1.5)}}
+@media(prefers-reduced-motion:reduce){#vortexIntro *{animation:none!important}#vortexIntro{transition:none}}
+/* Longer editorial sections */
+.hero{min-height:660px}
+section{padding:100px 0}
+.marquee-band{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0d130f;padding:19px 0}
+.marquee-track{display:flex;width:max-content;gap:38px;animation:marquee 32s linear infinite;color:#a7b7aa;font: .72rem 'DM Mono',monospace;letter-spacing:.2em}
+.marquee-track span{white-space:nowrap}.marquee-track b{color:var(--green);font-weight:400}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pillar{min-height:210px;padding:25px;border:1px solid var(--line);background:linear-gradient(145deg,#121a15,#0b100d)}
+.pillar .index{font: .72rem 'DM Mono',monospace;color:var(--green)}
+.pillar h3{font-size:1.3rem;margin:24px 0 8px}.pillar p{color:var(--muted);font-size:.92rem}
+.manifesto{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.manifesto h2{font-size:clamp(2.5rem,5vw,4.3rem);max-width:560px}
+.manifesto h2 span{color:var(--green)}
+.manifesto-copy{border-left:1px solid var(--green);padding:8px 0 8px 25px;color:var(--muted);font-size:1.02rem}
+.manifesto-copy p+p{margin-top:16px}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+.milestone{padding:25px;border-right:1px solid var(--line);min-height:175px}.milestone:last-child{border:0}
+.milestone small{font: .7rem 'DM Mono',monospace;color:var(--green)}.milestone h3{margin:16px 0 7px}.milestone p{color:var(--muted);font-size:.9rem}
+@media(max-width:800px){.hero{min-height:560px}.pillars,.timeline{grid-template-columns:1fr}.milestone{border-right:0;border-bottom:1px solid var(--line)}.milestone:last-child{border-bottom:0}.manifesto{grid-template-columns:1fr;gap:20px}}
+@media(max-width:600px){section{padding:72px 0}.hero{min-height:520px}.intro-sub{letter-spacing:.2em;font-size:.65rem}}
+
 </style>
 </head>
 <body>
-<header><nav class="wrap"><a class="brand" href="#home">VORTEX<span>.</span></a><button class="menu" id="menuBtn" aria-expanded="false">MENU</button><div class="navlinks" id="navLinks"><a href="#about">About</a><a href="#apps">Applications</a><a href="#contact">Contact</a></div></nav></header>
+<div id="vortexIntro" aria-label="VORTEX introduction"><div class="intro-grid"></div><div class="intro-core"><div class="intro-mark">VORTEX<span>.</span></div><div class="intro-sub">A UNIVERSE OF DIGITAL POSSIBILITIES</div><div class="intro-line"></div><button class="intro-enter" id="introEnter">ENTER THE ECOSYSTEM&nbsp; ↗</button></div></div>
+
+<header><nav class="wrap"><a class="brand" href="#home">VORTEX<span>.</span></a><button class="menu" id="menuBtn" aria-expanded="false">MENU</button><div class="navlinks" id="navLinks"><a href="#about">About</a><a href="#apps">Applications</a><a href="#vision">Vision</a><a href="#roadmap">Roadmap</a><a href="#contact">Contact</a></div></nav></header>
 <main>
 <section class="hero wrap" id="home" style="border:0"><div><div class="eyebrow">THE VORTEX ECOSYSTEM</div><h1>Ideas become<br><span>digital worlds.</span></h1><p>A collection of tools and experiments built to explore creativity, communication and intelligent technology. One ecosystem. Different possibilities.</p><div class="actions"><a class="btn primary" href="#apps">Explore applications ↘</a><a class="btn" href="https://github.com/vortexbk" target="_blank" rel="noopener">GitHub ↗</a></div></div></section>
 <section id="apps"><div class="wrap"><div class="section-head"><div><div class="eyebrow">01 / Applications</div><h2>Enter the VORTEX.</h2></div><p>Choose an application. It opens in a full-screen workspace without leaving this website.</p></div>
@@ -44,11 +85,24 @@ section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:fl
 <article class="card"><div class="visual"><div class="orb"></div></div><div class="card-copy"><div class="number">APPLICATION / 03</div><h3>TEX-AI</h3><p>Your AI workspace for asking questions, exploring ideas and creating.</p></div><div class="card-action"><button data-app="ai">LAUNCH TEX-AI ↗</button></div></article>
 </div></div></section>
 <section id="about"><div class="wrap"><div class="section-head"><div><div class="eyebrow">02 / About</div><h2>Built from curiosity.</h2></div></div><div class="about"><img class="portrait" src="./aazim%20cool.jfif" alt="Aazim" onerror="this.style.display='none'"><div><div class="mono">DESIGN · CODE · EXPERIMENT</div><p>VORTEX is the home for a growing collection of independent digital projects. Each application has its own purpose, while sharing one creative direction.</p><div class="tags"><span class="tag">WEB DEVELOPMENT</span><span class="tag">3D CREATION</span><span class="tag">AI EXPLORATION</span><span class="tag">PRODUCT DESIGN</span></div></div></div></div></section>
+
+<div class="marquee-band" aria-label="VORTEX disciplines"><div class="marquee-track"><span>DESIGN <b>✦</b> CREATE <b>✦</b> EXPLORE <b>✦</b> BUILD <b>✦</b> IMAGINE <b>✦</b> CONNECT <b>✦</b> DESIGN <b>✦</b> CREATE <b>✦</b> EXPLORE <b>✦</b> BUILD <b>✦</b> IMAGINE <b>✦</b> CONNECT <b>✦</b></span><span aria-hidden="true">DESIGN <b>✦</b> CREATE <b>✦</b> EXPLORE <b>✦</b> BUILD <b>✦</b> IMAGINE <b>✦</b> CONNECT <b>✦</b> DESIGN <b>✦</b> CREATE <b>✦</b> EXPLORE <b>✦</b> BUILD <b>✦</b> IMAGINE <b>✦</b> CONNECT <b>✦</b></span></div></div>
+<section id="vision"><div class="wrap"><div class="section-head"><div><div class="eyebrow">02 / The philosophy</div><h2>One vision. Many dimensions.</h2></div><p>VORTEX brings different creative tools together under one evolving digital identity.</p></div><div class="pillars"><article class="pillar"><div class="index">01 / CREATE</div><h3>Shape your ideas.</h3><p>Turn imagination into 3D spaces, visual experiments and new digital experiences.</p></article><article class="pillar"><div class="index">02 / CONNECT</div><h3>Bring people together.</h3><p>Communicate, share and collaborate through tools designed for connection.</p></article><article class="pillar"><div class="index">03 / EXPLORE</div><h3>Discover what is next.</h3><p>Experiment with intelligent technology and keep learning by building.</p></article></div></div></section>
+<section id="manifesto"><div class="wrap manifesto"><h2>Not just applications.<br><span>A growing universe.</span></h2><div class="manifesto-copy"><p>Every project begins with a question: what could this become? VORTEX is a place to test ideas, improve them and turn small experiments into useful tools.</p><p>The ecosystem will keep evolving as new features, experiences and projects take shape.</p></div></div></section>
+<section id="roadmap"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / The journey</div><h2>Always in progress.</h2></div><p>A living ecosystem, shaped one release at a time.</p></div><div class="timeline"><article class="milestone"><small>NOW / 01</small><h3>Build the foundations</h3><p>Launch the core VORTEX applications and bring them together.</p></article><article class="milestone"><small>NEXT / 02</small><h3>Connect experiences</h3><p>Improve the shared experience, navigation and product identity.</p></article><article class="milestone"><small>BEYOND / 03</small><h3>Keep expanding</h3><p>Explore new tools, creative workflows and connected features.</p></article></div></div></section>
+
 <section id="contact"><div class="wrap"><div class="contact"><div><div class="eyebrow">03 / Connect</div><h2>Let's build something.</h2><p>Explore the projects and follow the development journey.</p></div><a class="btn primary" href="https://github.com/vortexbk" target="_blank" rel="noopener">VORTEX ON GITHUB ↗</a></div></div></section>
 </main>
 <footer class="wrap"><span>© <span id="year"></span> VORTEX ECOSYSTEM</span><span>KEEP CREATING.</span></footer>
 <div id="appViewer" aria-hidden="true"><div class="viewerbar"><div class="viewerbrand" id="viewerTitle">VORTEX / APPLICATION</div><div class="viewercontrols"><a id="openNewTab" href="#" target="_blank" rel="noopener">OPEN NEW TAB ↗</a><button id="closeViewer" type="button">← BACK TO VORTEX</button></div></div><div class="viewerhint" id="viewerHint">If this application does not load here, use OPEN NEW TAB.</div><iframe id="appFrame" title="VORTEX application" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <script>
+
+const intro=document.getElementById('vortexIntro');
+function leaveIntro(){if(!intro)return;intro.classList.add('done');setTimeout(()=>intro.remove(),850);}
+document.getElementById('introEnter')?.addEventListener('click',leaveIntro);
+for(let i=0;i<42;i++){const s=document.createElement('i');s.className='spark';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--dur',(2+Math.random()*4)+'s');s.style.setProperty('--dx',((Math.random()-.5)*100)+'px');s.style.animationDelay=(Math.random()*3)+'s';intro?.appendChild(s);}
+if(intro){setTimeout(leaveIntro,3600);}
+
 const apps={
   "3d":{title:"VORTEX / TEX 3D",url:"https://vortexbk.github.io/tex.3d/"},
   "chat":{title:"VORTEX / TEX CHAT",url:"https://vortexbk.github.io/tex-chat/"},
