@@ -134,6 +134,34 @@ header:has(+ main){}
  .reveal-item{opacity:1;transform:none}
 }
 
+
+/* Full-screen showcase for the three ecosystem applications */
+#apps .wrap{width:100%}
+#apps .section-head{width:min(1160px,90%);margin-left:auto;margin-right:auto}
+#apps .cards{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+#apps .card{min-height:clamp(520px,72vh,820px);padding:clamp(28px,4vw,64px);border-left:0;border-right:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#apps .card+.card{border-left:1px solid var(--line)}
+#apps .card-copy{max-width:78%}
+#apps .card h3{font-size:clamp(1.8rem,3vw,2.7rem)}
+#apps .card p{font-size:clamp(.95rem,1.15vw,1.08rem);max-width:360px}
+#apps .visual{width:clamp(150px,19vw,260px);height:clamp(155px,20vw,270px);right:clamp(12px,3vw,42px);top:20%}
+#apps .cube{scale:1.35}
+#apps .chat3d{scale:1.35}
+#apps .orb{scale:1.4}
+#apps .card-action{font-size:.88rem;padding-top:35px}
+@media(max-width:800px){
+ #apps .cards{grid-template-columns:1fr}
+ #apps .card{min-height:66vh;padding:30px 6%;border-left:0;border-right:0}
+ #apps .card+.card{border-left:0;border-top:0}
+ #apps .visual{width:190px;height:190px;right:7%;top:16%}
+ #apps .card-copy{max-width:76%}
+}
+@media(max-width:600px){
+ #apps .card{min-height:620px;padding:26px 6%}
+ #apps .visual{right:5%;top:19%;transform:scale(.9)}
+ #apps .card h3{font-size:2rem}
+}
+
 </style>
 </head>
 <body>\n<canvas id="ambientSparkles" aria-hidden="true"></canvas>
