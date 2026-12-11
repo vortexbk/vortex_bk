@@ -135,33 +135,68 @@ header:has(+ main){}
 }
 
 
-/* Full-screen showcase for the three ecosystem applications */
-#apps .wrap{width:100%}
-#apps .section-head{width:min(1160px,90%);margin-left:auto;margin-right:auto}
-#apps .cards{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
-#apps .card{min-height:clamp(520px,72vh,820px);padding:clamp(28px,4vw,64px);border-left:0;border-right:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-#apps .card+.card{border-left:1px solid var(--line)}
-#apps .card-copy{max-width:78%}
-#apps .card h3{font-size:clamp(1.8rem,3vw,2.7rem)}
-#apps .card p{font-size:clamp(.95rem,1.15vw,1.08rem);max-width:360px}
-#apps .visual{width:clamp(150px,19vw,260px);height:clamp(155px,20vw,270px);right:clamp(12px,3vw,42px);top:20%}
-#apps .cube{scale:1.35}
-#apps .chat3d{scale:1.35}
-#apps .orb{scale:1.4}
-#apps .card-action{font-size:.88rem;padding-top:35px}
+/* Three independent, edge-to-edge application showcases */
+#apps .wrap{width:100%;max-width:none}
+#apps .section-head{width:min(1160px,90%);margin:0 auto 34px}
+#apps .cards{display:flex;flex-direction:column;width:100%;gap:0}
+#apps .card{
+ width:100%;min-height:100vh;min-height:100svh;
+ padding:clamp(34px,7vw,110px) clamp(6%,9vw,150px);
+ border-left:0;border-right:0;border-radius:0;
+ display:flex;flex-direction:column;justify-content:center;
+ isolation:isolate;overflow:hidden;
+}
+#apps .card+.card{border-top:1px solid #314636}
+#apps .card-copy{max-width:min(44%,620px);z-index:3}
+#apps .card .number{font-size:.82rem;letter-spacing:.18em}
+#apps .card h3{font-size:clamp(2.8rem,6vw,5.8rem);line-height:1.02;margin:22px 0 16px}
+#apps .card p{font-size:clamp(1rem,1.35vw,1.2rem);max-width:520px;line-height:1.8}
+#apps .card-action{margin-top:clamp(38px,7vh,76px);font-size:.95rem;z-index:4}
+#apps .visual{
+ position:absolute;right:clamp(5%,10vw,170px);top:50%;
+ width:clamp(250px,34vw,500px);height:clamp(250px,34vw,500px);
+ display:grid;place-items:center;transform:translateY(-50%);
+ z-index:1;opacity:.98;
+}
+#apps .cube{width:clamp(110px,13vw,190px);height:clamp(110px,13vw,190px)}
+#apps .cube i:nth-child(1){transform:translateZ:0}
+#apps .cube i:nth-child(1){transform:translateZ(clamp(55px,6.5vw,95px))}
+#apps .cube i:nth-child(2){transform:rotateY(180deg) translateZ(clamp(55px,6.5vw,95px))}
+#apps .cube i:nth-child(3){transform:rotateY(90deg) translateZ(clamp(55px,6.5vw,95px))}
+#apps .cube i:nth-child(4){transform:rotateY(-90deg) translateZ(clamp(55px,6.5vw,95px))}
+#apps .cube i:nth-child(5){transform:rotateX(90deg) translateZ(clamp(55px,6.5vw,95px))}
+#apps .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(clamp(55px,6.5vw,95px))}
+#apps .chat3d{width:clamp(155px,19vw,260px);height:clamp(110px,13vw,180px);border-radius:28px}
+#apps .dots{gap:clamp(10px,1.5vw,18px)}
+#apps .dots b{width:clamp(10px,1vw,15px);height:clamp(10px,1vw,15px)}
+#apps .orb{width:clamp(155px,19vw,270px);height:clamp(155px,19vw,270px)}
+#apps .card:hover .visual{transform:translateY(-50%) translateZ(28px) scale(1.06)}
 @media(max-width:800px){
- #apps .cards{grid-template-columns:1fr}
- #apps .card{min-height:66vh;padding:30px 6%;border-left:0;border-right:0}
- #apps .card+.card{border-left:0;border-top:0}
- #apps .visual{width:190px;height:190px;right:7%;top:16%}
- #apps .card-copy{max-width:76%}
+ #apps .card{min-height:100vh;min-height:100svh;padding:48px 7%;justify-content:flex-start}
+ #apps .card-copy{max-width:100%;margin-top:5vh}
+ #apps .card h3{font-size:clamp(2.7rem,11vw,4.4rem)}
+ #apps .card p{max-width:560px}
+ #apps .visual{top:auto;bottom:12%;right:8%;width:min(62vw,330px);height:min(62vw,330px);transform:none}
+ #apps .card:hover .visual{transform:scale(1.04)}
+ #apps .card-action{margin-top:auto;padding-top:28px}
+ #apps .cube{width:100px;height:100px}
+ #apps .cube i:nth-child(n){transform:none}
+ #apps .cube i:nth-child(1){transform:translateZ(50px)}
+ #apps .cube i:nth-child(2){transform:rotateY(180deg) translateZ(50px)}
+ #apps .cube i:nth-child(3){transform:rotateY(90deg) translateZ(50px)}
+ #apps .cube i:nth-child(4){transform:rotateY(-90deg) translateZ(50px)}
+ #apps .cube i:nth-child(5){transform:rotateX(90deg) translateZ(50px)}
+ #apps .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(50px)}
 }
 @media(max-width:600px){
- #apps .card{min-height:620px;padding:26px 6%}
- #apps .visual{right:5%;top:19%;transform:scale(.9)}
- #apps .card h3{font-size:2rem}
+ #apps .section-head{padding-top:8px}
+ #apps .card{padding:38px 7% 34px;min-height:100svh}
+ #apps .card-copy{margin-top:3vh}
+ #apps .card h3{font-size:2.8rem}
+ #apps .card p{max-width:94%;font-size:.98rem}
+ #apps .visual{bottom:13%;right:8%;width:65vw;height:65vw}
+ #apps .card-action{margin-top:auto}
 }
-
 </style>
 </head>
 <body>\n<canvas id="ambientSparkles" aria-hidden="true"></canvas>
