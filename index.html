@@ -196,6 +196,34 @@ header:has(+ main){}
  #apps .visual{bottom:13%;right:8%;width:65vw;height:65vw}
  #apps .card-action{margin-top:auto}
 }
+
+/* ABOUT: expanded full-screen showcase */
+#about{min-height:calc(100vh - 76px);min-height:calc(100svh - 76px);width:100%;padding:clamp(54px,7vh,92px) 0;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,#8cff9b0b 0,transparent 42%),linear-gradient(115deg,#080b09 0%,#0b100c 100%)}
+#about:before{content:"";position:absolute;width:min(58vw,720px);aspect-ratio:1;border:1px solid #8cff9b12;border-radius:50%;right:-13%;top:50%;transform:translateY(-50%);box-shadow:0 0 0 55px #8cff9b05,0 0 0 110px #8cff9b03;z-index:-1;pointer-events:none}
+#about>.wrap{width:min(1320px,90%);max-width:none;margin:auto}
+#about .section-head{margin-bottom:clamp(38px,7vh,82px)}
+#about .section-head h2{font-size:clamp(2.7rem,6vw,5.4rem);max-width:760px}
+#about .about{grid-template-columns:minmax(240px, min(31vw,390px)) minmax(0,1fr);gap:clamp(38px,7vw,110px);max-width:1120px;margin:0 auto;align-items:center}
+#about .portrait{width:100%;max-width:390px;aspect-ratio:4/5;object-fit:cover;border-color:#8cff9b45;box-shadow:24px 24px 0 -12px #8cff9b0b,0 25px 70px #0008}
+#about .about>div{max-width:720px}
+#about .about .mono{font-size:.82rem;letter-spacing:.18em}
+#about .about p{font-size:clamp(1.15rem,2vw,1.65rem);line-height:1.75;max-width:720px;margin:24px 0;color:#c0cec3}
+#about .tags{gap:12px;margin-top:30px}
+#about .tag{padding:10px 15px;font-size:.78rem;transition:transform .25s,border-color .25s,color .25s}
+#about .tag:hover{transform:translateY(-4px);border-color:var(--green);color:var(--green)}
+@media(max-width:800px){
+#about{min-height:calc(100svh - 68px);padding:58px 0;align-items:flex-start}
+#about>.wrap{width:90%}
+#about .section-head{margin-bottom:34px}
+#about .section-head h2{font-size:clamp(2.5rem,10vw,4rem)}
+#about .about{grid-template-columns:minmax(0,1fr);gap:28px}
+#about .portrait{width:min(66vw,260px);max-width:260px;aspect-ratio:1}
+#about .about p{font-size:1.08rem;line-height:1.7;margin:16px 0}
+#about .tags{gap:8px;margin-top:22px}
+#about .tag{font-size:.68rem;padding:8px 10px}
+#about:before{width:95vw;right:-50%;top:30%}
+}
+
 </style>
 </head>
 <body>\n<canvas id="ambientSparkles" aria-hidden="true"></canvas>
