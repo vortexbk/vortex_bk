@@ -281,6 +281,28 @@ header:has(+ main){}
 .connect-bottom{margin-top:clamp(45px,8vh,90px);padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;color:#829487;font: .68rem 'DM Mono',monospace;letter-spacing:.14em}
 @media(max-width:800px){.future-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.connect-grid{grid-template-columns:1fr}.connect-card{min-height:225px}.connect-section{min-height:auto;padding:90px 0}}
 @media(max-width:600px){.future-grid{grid-template-columns:1fr}.future-app{min-height:220px}.connect-top h2{font-size:3.35rem}.connect-bottom{flex-direction:column}}
+
+/* VORTEX / premium cinematic finish */
+::selection{background:#8cff9b;color:#071009}
+body{background-color:#070a08;background-image:radial-gradient(ellipse at 50% -18%,#14251a 0,transparent 48%)}
+#vortexIntro{background:radial-gradient(ellipse at 50% 48%,#182b1e 0%,#0b120d 34%,#050806 72%,#020302 100%)}
+#vortexIntro:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 24%,#0008 100%),linear-gradient(115deg,transparent 35%,#b7ffc00a 50%,transparent 65%);background-size:100% 100%,220% 100%;animation:introSheen 7s ease-in-out infinite}
+#vortexIntro:after{content:"";position:absolute;width:min(72vw,760px);aspect-ratio:1;border:1px solid #a6ffb51c;border-radius:50%;box-shadow:0 0 0 34px #8cff9b08,0 0 0 86px #8cff9b05,0 0 90px #8cff9b0d;animation:introHalo 8s ease-in-out infinite;pointer-events:none}
+.intro-grid{opacity:.72;background-size:48px 48px}
+.intro-core{z-index:4}
+.intro-mark{text-shadow:0 0 18px #aaffb866,0 0 70px #8cff9b55,0 0 130px #8cff9b22}
+.intro-kicker,.intro-sub{text-shadow:0 0 16px #8cff9b33}
+.intro-sparkle-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.spark{box-shadow:0 0 9px 2px #8cff9b,0 0 25px #8cff9b99,0 0 42px #eaffed44}
+@keyframes introSheen{0%,100%{background-position:center,150% 0}50%{background-position:center,-50% 0}}
+@keyframes introHalo{0%,100%{transform:scale(.94);opacity:.48}50%{transform:scale(1.055);opacity:.9}}
+/* Clean, confident typography and precise interactive states */
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.card,.pillar,.future-app,.connect-card{backface-visibility:hidden}
+.future-app:hover,.connect-card:hover{transform:translateY(-7px);border-color:#8cff9b80;box-shadow:0 22px 54px #0008,0 0 32px #8cff9b0c}
+@media(prefers-reduced-motion:reduce){#vortexIntro:before,#vortexIntro:after{animation:none!important}}
+
 </style>
 </head>
 <body>\n<canvas id="ambientSparkles" aria-hidden="true"></canvas>
@@ -323,7 +345,7 @@ if(intro){
  const starField=document.getElementById('introStars');
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!reduced && starField){
-  const count=190,cx=window.innerWidth/2,cy=window.innerHeight/2;
+  const count=320,cx=window.innerWidth/2,cy=window.innerHeight/2;
   for(let i=0;i<count;i++){
    // Start each particle beyond a screen edge, then fly it into the exact centre.
    const side=Math.floor(Math.random()*4);let sx,sy;
@@ -338,13 +360,58 @@ if(intro){
     {transform:'translate('+ (sx-cx) +'px,'+ (sy-cy) +'px) scale(.25)',opacity:0},
     {transform:'translate('+ ((sx-cx)*.55) +'px,'+ ((sy-cy)*.55) +'px) scale(1.25)',opacity:1,offset:.35},
     {transform:'translate(0,0) scale(.12)',opacity:0}
-   ],{duration:1700+Math.random()*1050,delay:Math.random()*650,easing:'cubic-bezier(.16,.72,.22,1)',fill:'forwards'});
+   ],{duration:2200+Math.random()*1400,delay:Math.random()*900,easing:'cubic-bezier(.16,.72,.22,1)',fill:'forwards'});
   }
  }
- setTimeout(leaveIntro,6200);
+ setTimeout(leaveIntro,7200);
 }
 
 
+// Interactive intro constellation: touch or move near a sparkle and it glides away slowly.
+(function(){
+ const field=document.getElementById('introStars');if(!field)return;
+ const canvas=document.createElement('canvas');canvas.className='intro-sparkle-canvas';canvas.setAttribute('aria-hidden','true');field.appendChild(canvas);
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let w=0,h=0,dpr=1,points=[],pointer={x:-9999,y:-9999,active:false},last=0;
+ function resize(){
+  dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  points=Array.from({length:Math.min(190,Math.max(90,Math.round(w*h/6500)))},()=>({
+   x:Math.random()*w,y:Math.random()*h,homeX:Math.random()*w,homeY:Math.random()*h,
+   vx:0,vy:0,r:.45+Math.random()*1.35,phase:Math.random()*6.28,alpha:.18+Math.random()*.55
+  }));
+ }
+ function setPointer(x,y){pointer.x=x;pointer.y=y;pointer.active=true;}
+ addEventListener('pointermove',e=>setPointer(e.clientX,e.clientY),{passive:true});
+ addEventListener('pointerdown',e=>setPointer(e.clientX,e.clientY),{passive:true});
+ addEventListener('pointerup',()=>{pointer.active=false;},{passive:true});
+ addEventListener('pointerleave',()=>{pointer.active=false;},{passive:true});
+ addEventListener('resize',resize,{passive:true});resize();
+ function draw(t){
+  if(!field.isConnected)return;
+  const dt=Math.min(32,t-(last||t));last=t;ctx.clearRect(0,0,w,h);
+  for(const p of points){
+   const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy);
+   if(!reduced&&pointer.active&&d<145&&d>0.1){
+    const power=(145-d)/145*.026;
+    p.vx+=(dx/d)*power*dt;p.vy+=(dy/d)*power*dt;
+   }
+   const homeX=p.homeX+Math.sin(t*.00018+p.phase)*8,homeY=p.homeY+Math.cos(t*.00016+p.phase)*8;
+   p.vx+=(homeX-p.x)*.000018*dt;p.vy+=(homeY-p.y)*.000018*dt;
+   p.vx*=.982;p.vy*=.982;
+   if(!reduced){p.x+=p.vx*dt;p.y+=p.vy*dt;}
+   const pulse=.55+.45*Math.sin(t*.0011+p.phase);
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+   ctx.fillStyle='rgba(194,255,202,'+(p.alpha*pulse)+')';ctx.shadowColor='#8cff9b';ctx.shadowBlur=8;ctx.fill();
+  }
+  ctx.shadowBlur=0;
+  if(!reduced)requestAnimationFrame(draw);
+ }
+ draw(0);
+})();
+ 
 // Soft ambient particles that gently drift away from the pointer or touch.
 (function(){
  const canvas=document.getElementById('ambientSparkles'); if(!canvas)return;
