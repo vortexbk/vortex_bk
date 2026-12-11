@@ -67,9 +67,18 @@ section{padding:100px 0}
 @media(max-width:800px){.hero{min-height:560px}.pillars,.timeline{grid-template-columns:1fr}.milestone{border-right:0;border-bottom:1px solid var(--line)}.milestone:last-child{border-bottom:0}.manifesto{grid-template-columns:1fr;gap:20px}}
 @media(max-width:600px){section{padding:72px 0}.hero{min-height:520px}.intro-sub{letter-spacing:.2em;font-size:.65rem}}
 
+
+/* Ambient interactive sparkles across the landing page */
+#ambientSparkles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.62}
+body>*:not(#ambientSparkles){position:relative;z-index:1}
+#vortexIntro,#appViewer{z-index:2000}
+#manifesto{position:relative;isolation:isolate;overflow:hidden}
+#manifesto .wrap{position:relative;z-index:2}
+#matrixRain{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.19}
+@media(prefers-reduced-motion:reduce){#ambientSparkles{opacity:.28}}
 </style>
 </head>
-<body>
+<body>\n<canvas id="ambientSparkles" aria-hidden="true"></canvas>
 <div id="vortexIntro" aria-label="vortex_bk creator introduction"><div class="intro-grid"></div><div class="intro-stars" id="introStars"></div><div class="intro-core"><div class="intro-kicker">CREATED BY</div><div class="intro-mark" id="introName">vortex_bk</div><div class="intro-sub">WELCOME TO MY DIGITAL UNIVERSE</div></div></div>
 
 <header><nav class="wrap"><a class="brand" href="#home">VORTEX<span>.</span></a><button class="menu" id="menuBtn" aria-expanded="false">MENU</button><div class="navlinks" id="navLinks"><a href="#about">About</a><a href="#apps">Applications</a><a href="#vision">Vision</a><a href="#roadmap">Roadmap</a><a href="#contact">Contact</a></div></nav></header>
@@ -85,7 +94,7 @@ section{padding:100px 0}
 
 <div class="marquee-band" aria-label="VORTEX disciplines"><div class="marquee-track"><span>DESIGN <b>✦</b> CREATE <b>✦</b> EXPLORE <b>✦</b> BUILD <b>✦</b> IMAGINE <b>✦</b> CONNECT <b>✦</b> DESIGN <b>✦</b> CREATE <b>✦</b> EXPLORE <b>✦</b> BUILD <b>✦</b> IMAGINE <b>✦</b> CONNECT <b>✦</b></span><span aria-hidden="true">DESIGN <b>✦</b> CREATE <b>✦</b> EXPLORE <b>✦</b> BUILD <b>✦</b> IMAGINE <b>✦</b> CONNECT <b>✦</b> DESIGN <b>✦</b> CREATE <b>✦</b> EXPLORE <b>✦</b> BUILD <b>✦</b> IMAGINE <b>✦</b> CONNECT <b>✦</b></span></div></div>
 <section id="vision"><div class="wrap"><div class="section-head"><div><div class="eyebrow">02 / The philosophy</div><h2>One vision. Many dimensions.</h2></div><p>VORTEX brings different creative tools together under one evolving digital identity.</p></div><div class="pillars"><article class="pillar"><div class="index">01 / CREATE</div><h3>Shape your ideas.</h3><p>Turn imagination into 3D spaces, visual experiments and new digital experiences.</p></article><article class="pillar"><div class="index">02 / CONNECT</div><h3>Bring people together.</h3><p>Communicate, share and collaborate through tools designed for connection.</p></article><article class="pillar"><div class="index">03 / EXPLORE</div><h3>Discover what is next.</h3><p>Experiment with intelligent technology and keep learning by building.</p></article></div></div></section>
-<section id="manifesto"><div class="wrap manifesto"><h2>Not just applications.<br><span>A growing universe.</span></h2><div class="manifesto-copy"><p>Every project begins with a question: what could this become? VORTEX is a place to test ideas, improve them and turn small experiments into useful tools.</p><p>The ecosystem will keep evolving as new features, experiences and projects take shape.</p></div></div></section>
+<section id="manifesto"><canvas id="matrixRain" aria-hidden="true"></canvas><div class="wrap manifesto"><h2>Not just applications.<br><span>A growing universe.</span></h2><div class="manifesto-copy"><p>Every project begins with a question: what could this become? VORTEX is a place to test ideas, improve them and turn small experiments into useful tools.</p><p>The ecosystem will keep evolving as new features, experiences and projects take shape.</p></div></div></section>
 <section id="roadmap"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / The journey</div><h2>Always in progress.</h2></div><p>A living ecosystem, shaped one release at a time.</p></div><div class="timeline"><article class="milestone"><small>NOW / 01</small><h3>Build the foundations</h3><p>Launch the core VORTEX applications and bring them together.</p></article><article class="milestone"><small>NEXT / 02</small><h3>Connect experiences</h3><p>Improve the shared experience, navigation and product identity.</p></article><article class="milestone"><small>BEYOND / 03</small><h3>Keep expanding</h3><p>Explore new tools, creative workflows and connected features.</p></article></div></div></section>
 
 <section id="contact"><div class="wrap"><div class="contact"><div><div class="eyebrow">03 / Connect</div><h2>Let's build something.</h2><p>Explore the projects and follow the development journey.</p></div><a class="btn primary" href="https://github.com/vortexbk" target="_blank" rel="noopener">VORTEX ON GITHUB ↗</a></div></div></section>
@@ -126,6 +135,79 @@ if(intro){
  setTimeout(leaveIntro,6200);
 }
 
+
+// Soft ambient particles that gently drift away from the pointer or touch.
+(function(){
+ const canvas=document.getElementById('ambientSparkles'); if(!canvas)return;
+ const ctx=canvas.getContext('2d'); if(!ctx)return;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let w=0,h=0,dpr=1,particles=[],pointer={x:-9999,y:-9999};
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(76,Math.max(28,Math.round(w*h/17000)));
+  particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,
+   r:.55+Math.random()*1.25,a:.22+Math.random()*.55,phase:Math.random()*6.28,
+   vx:0,vy:0,seed:Math.random()*100}));
+ }
+ function move(e){pointer.x=e.clientX;pointer.y=e.clientY;}
+ addEventListener('resize',resize,{passive:true});addEventListener('pointermove',move,{passive:true});
+ addEventListener('pointerleave',()=>{pointer.x=-9999;pointer.y=-9999;},{passive:true});
+ resize();
+ function draw(t){
+  ctx.clearRect(0,0,w,h);
+  for(const p of particles){
+   const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy);
+   if(!reduce&&dist<92&&dist>0){const force=(92-dist)/92*.12;p.vx+=(dx/dist)*force;p.vy+=(dy/dist)*force;}
+   p.vx*=.965;p.vy*=.965;
+   if(!reduce){p.x+=p.vx+Math.sin(t*.00035+p.seed)*.08;p.y+=p.vy+Math.cos(t*.0003+p.seed)*.07;}
+   if(p.x<-5)p.x=w+5;if(p.x>w+5)p.x=-5;if(p.y<-5)p.y=h+5;if(p.y>h+5)p.y=-5;
+   const pulse=.65+.35*Math.sin(t*.0012+p.phase);
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+   ctx.fillStyle='rgba(177,255,190,'+(p.a*pulse)+')';ctx.shadowColor='#8cff9b';ctx.shadowBlur=7;ctx.fill();
+  }
+  ctx.shadowBlur=0;
+  if(!reduce)requestAnimationFrame(draw);
+ }
+ draw(0);
+ if(reduce){/* keep a calm, still starfield */}
+})();
+ 
+// Matrix rain is intentionally confined to the philosophy/manifesto section.
+(function(){
+ const canvas=document.getElementById('matrixRain'),section=document.getElementById('manifesto');
+ if(!canvas||!section)return;
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ const chars='01アイウエオカキクケコサシスセソタチツテト';
+ let w=0,h=0,cols=[],font=13,active=false,raf=0;
+ function resize(){
+  const rect=section.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);
+  w=rect.width;h=rect.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  font=13;cols=Array.from({length:Math.ceil(w/font)},()=>Math.random()*-30);
+ }
+ function frame(){
+  if(!active)return;
+  ctx.fillStyle='rgba(8,11,9,.13)';ctx.fillRect(0,0,w,h);
+  ctx.font=font+'px monospace';
+  for(let i=0;i<cols.length;i++){
+   const ch=chars[Math.floor(Math.random()*chars.length)],x=i*font,y=cols[i]*font;
+   ctx.fillStyle=Math.random()>.965?'rgba(205,255,213,.8)':'rgba(140,255,155,.58)';
+   ctx.fillText(ch,x,y);
+   if(y>h&&Math.random()>.978)cols[i]=0;
+   cols[i]+=.32+Math.random()*.45;
+  }
+  raf=requestAnimationFrame(frame);
+ }
+ const observer=new IntersectionObserver(entries=>{
+  active=entries[0].isIntersecting;
+  if(active){resize();ctx.clearRect(0,0,w,h);cancelAnimationFrame(raf);frame();}
+  else cancelAnimationFrame(raf);
+ },{threshold:.05});
+ observer.observe(section);addEventListener('resize',resize,{passive:true});
+})();
+ 
 const apps={
   "3d":{title:"VORTEX / TEX 3D",url:"https://vortexbk.github.io/tex.3d/"},
   "chat":{title:"VORTEX / TEX CHAT",url:"https://vortexbk.github.io/tex-chat/"},
