@@ -20,6 +20,17 @@ section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:fl
 #appViewer{position:fixed;inset:0;z-index:1000;background:#080b09;display:none;flex-direction:column}#appViewer.active{display:flex}.viewerbar{height:58px;flex:0 0 58px;background:#0d130f;border-bottom:1px solid #26372b;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:15px}.viewerbrand{font: .8rem 'DM Mono',monospace;color:var(--green);letter-spacing:.1em}.viewercontrols{display:flex;gap:9px}.viewercontrols a,.viewercontrols button{font: .75rem 'DM Mono',monospace;color:#dce9df;background:#17221a;border:1px solid #314636;padding:8px 12px;cursor:pointer}.viewercontrols button:hover,.viewercontrols a:hover{border-color:var(--green);color:var(--green)}#appFrame{width:100%;height:calc(100dvh - 58px);border:0;background:#0b0e0c;flex:1}.viewerhint{display:none;color:#b6c6ba;background:#17221a;padding:10px 16px;font-size:13px;text-align:center}
 @media(max-width:800px){.cards{grid-template-columns:1fr}.card{min-height:275px}.visual{right:12px;top:38px;transform:scale(.9)}.card-copy{max-width:70%}.hero{min-height:440px}.about{grid-template-columns:1fr}.portrait{max-width:190px}.section-head,.contact{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;gap:14px}.navlinks.open{display:flex}.menu{display:block}.wrap{width:90%}.hero{padding:70px 0}.hero:after{right:-270px}.card{padding:20px;min-height:290px}.visual{right:-4px;transform:scale(.78)}.card-copy{max-width:75%}section{padding:60px 0}.viewerbar{padding:0 10px}.viewercontrols a,.viewercontrols button{padding:8px}.viewerbrand{font-size:.68rem}}
+
+/* TRUE EDGE-TO-EDGE APP VIEW */
+#appViewer{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;overflow:hidden;background:#000}
+#appViewer .viewerbar{position:absolute;z-index:5;top:12px;right:14px;height:auto;min-height:0;flex:0 0 auto;width:auto;padding:0;background:transparent;border:0;justify-content:flex-end;pointer-events:none}
+#appViewer .viewerbrand{display:none}
+#appViewer .viewercontrols{pointer-events:auto}
+#appViewer .viewercontrols a,#appViewer .viewercontrols button{background:#0b120de8;border:1px solid #526b58;color:#e8f4ea;backdrop-filter:blur(12px);border-radius:3px;padding:9px 13px}
+#appViewer .viewercontrols button:hover,#appViewer .viewercontrols a:hover{background:#8cff9b;color:#071009;border-color:#8cff9b}
+#appFrame{position:absolute;inset:0;width:100%;height:100%;min-height:100%;border:0;display:block}
+#appViewer .viewerhint{position:absolute;z-index:6;top:58px;right:14px;max-width:300px;border:1px solid #314636;background:#0b120de8;border-radius:3px}
+@media(max-width:600px){#appViewer .viewerbar{top:8px;right:8px}#appViewer .viewercontrols a,#appViewer .viewercontrols button{font-size:.68rem;padding:8px 10px}}
 </style>
 </head>
 <body>
