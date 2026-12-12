@@ -282,6 +282,25 @@ header:has(+ main){}
 @media(max-width:800px){.future-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.connect-grid{grid-template-columns:1fr}.connect-card{min-height:225px}.connect-section{min-height:auto;padding:90px 0}}
 @media(max-width:600px){.future-grid{grid-template-columns:1fr}.future-app{min-height:220px}.connect-top h2{font-size:3.35rem}.connect-bottom{flex-direction:column}}
 
+/* Contact form */
+.vortex-contact-form{margin-top:18px;padding:clamp(22px,4vw,42px);border:1px solid var(--line);background:linear-gradient(145deg,#101712,#0b100d);position:relative}
+.contact-form-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:28px}
+.contact-form-heading small,.contact-form-footer>p{font:.68rem 'DM Mono',monospace;letter-spacing:.12em;color:#8da092}
+.contact-form-heading h3{font-size:clamp(1.8rem,3vw,2.6rem);margin:8px 0 0;letter-spacing:-.04em}
+.contact-form-heading>span{font:.62rem 'DM Mono',monospace;letter-spacing:.1em;color:#8da092}
+.contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.contact-fields label{display:flex;flex-direction:column;gap:9px;color:#c8d2ca;font-size:.82rem}
+.contact-fields input,.contact-fields textarea{width:100%;border:1px solid #29352c;background:#090e0b;color:#eef5ef;padding:15px 16px;font:inherit;outline:none;transition:border-color .25s,box-shadow .25s; border-radius:0}
+.contact-fields input:focus,.contact-fields textarea:focus{border-color:#8cff9b;box-shadow:0 0 0 3px #8cff9b12}
+.contact-fields textarea{resize:vertical;min-height:145px}
+.contact-message{grid-column:1/-1}
+.contact-form-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px}
+.contact-form-footer>p{margin:0;letter-spacing:.02em;line-height:1.6;max-width:580px}
+.contact-form-footer button{border:1px solid #8cff9b;background:#8cff9b;color:#071009;padding:15px 22px;font:.72rem 'DM Mono',monospace;letter-spacing:.08em;cursor:pointer;transition:transform .2s,background .2s}
+.contact-form-footer button:hover{transform:translateY(-3px);background:#b5ffc0}
+.contact-form-footer button:disabled{opacity:.55;cursor:wait;transform:none}
+.contact-honey{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+@media(max-width:650px){.contact-fields{grid-template-columns:1fr}.contact-message{grid-column:auto}.contact-form-heading,.contact-form-footer{align-items:flex-start;flex-direction:column}.contact-form-heading>span{display:none}.contact-form-footer button{width:100%}}
 /* VORTEX / premium cinematic finish */
 ::selection{background:#8cff9b;color:#071009}
 body{background-color:#070a08;background-image:radial-gradient(ellipse at 50% -18%,#14251a 0,transparent 48%)}
@@ -327,7 +346,19 @@ button,a{-webkit-tap-highlight-color:transparent}
 <section id="manifesto"><canvas id="matrixRain" aria-hidden="true"></canvas><div class="wrap manifesto"><h2>Not just applications.<br><span>A growing universe.</span></h2><div class="manifesto-copy"><p>Every project begins with a question: what could this become? vortex_bk is a place to test ideas, improve them and turn small experiments into useful tools.</p><p>The ecosystem will keep evolving as new features, experiences and projects take shape.</p></div></div></section>
 <section id="roadmap"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / The journey</div><h2>Always in progress.</h2></div><p>A living ecosystem, shaped one release at a time.</p></div><div class="timeline"><article class="milestone"><small>NOW / 01</small><h3>Build the foundations</h3><p>Launch the core VORTEX applications and bring them together.</p></article><article class="milestone"><small>NEXT / 02</small><h3>Connect experiences</h3><p>Improve the shared experience, navigation and product identity.</p></article><article class="milestone"><small>BEYOND / 03</small><h3>Keep expanding</h3><p>Explore new tools, creative workflows and connected features.</p></article></div></div></section>
 
-<section id="contact" class="connect-section"><div class="wrap"><div class="connect-top"><div class="eyebrow">06 / Let’s connect</div><h2>Have an idea?<br><span>Let’s make it real.</span></h2><p>Explore the projects, follow the journey or reach out through the VORTEX community. Every good build starts with a conversation.</p></div><div class="connect-grid"><a class="connect-card" href="https://github.com/vortexbk" target="_blank" rel="noopener"><span class="connect-symbol">⌘</span><small>CODE · PROJECTS · UPDATES</small><h3>GitHub</h3><p>Explore repositories and follow new releases.</p><b>VISIT PROFILE ↗</b></a><div class="connect-card connect-note"><span class="connect-symbol">✉</span><small>DIRECT CONTACT</small><h3>Email</h3><p>Email sending can be connected here. A verified receiving email and sending setup are needed before this form can deliver messages.</p><b>EMAIL INTEGRATION · SETUP REQUIRED</b></div><a class="connect-card" href="#apps"><span class="connect-symbol">◈</span><small>EXPLORE THE WORK</small><h3>Applications</h3><p>Step into the tools that make up the ecosystem.</p><b>EXPLORE APPS ↗</b></a></div><div class="connect-bottom"><span>BUILT WITH CURIOSITY.</span><span>vortex_bk · DIGITAL ECOSYSTEM</span></div></div></section>
+<section id="contact" class="connect-section"><div class="wrap"><div class="connect-top"><div class="eyebrow">06 / Let’s connect</div><h2>Have an idea?<br><span>Let’s make it real.</span></h2><p>Explore the projects, follow the journey or reach out through the VORTEX community. Every good build starts with a conversation.</p></div><div class="connect-grid"><a class="connect-card" href="https://github.com/vortexbk" target="_blank" rel="noopener"><span class="connect-symbol">⌘</span><small>CODE · PROJECTS · UPDATES</small><h3>GitHub</h3><p>Explore repositories and follow new releases.</p><b>VISIT PROFILE ↗</b></a><div class="connect-card connect-note"><span class="connect-symbol">✉</span><small>DIRECT CONTACT</small><h3>Email</h3><p>Send a message through the contact form below. Replies will go to the email address you provide.</p><b>CONTACT FORM · AVAILABLE BELOW</b></div><a class="connect-card" href="#apps"><span class="connect-symbol">◈</span><small>EXPLORE THE WORK</small><h3>Applications</h3><p>Step into the tools that make up the ecosystem.</p><b>EXPLORE APPS ↗</b></a></div><form class="vortex-contact-form" id="vortexContactForm" action="https://formsubmit.co/aazimbk1234@gmail.com" method="POST">
+ <input type="hidden" name="_subject" value="New message from vortex_bk website">
+ <input type="hidden" name="_template" value="table">
+ <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="contact-honey">
+ <div class="contact-form-heading"><div><small>START A CONVERSATION</small><h3>Send a message.</h3></div><span>WE’LL GET BACK TO YOU</span></div>
+ <div class="contact-fields">
+  <label>Your name<input type="text" name="name" placeholder="Enter your name" maxlength="100" required></label>
+  <label>Your email<input type="email" name="email" placeholder="you@example.com" maxlength="180" required></label>
+  <label class="contact-message">Your message<textarea name="message" placeholder="Tell us what you have in mind..." rows="5" maxlength="5000" required></textarea></label>
+ </div>
+ <div class="contact-form-footer"><p id="contactFormStatus" role="status" aria-live="polite">Your message will be sent securely through FormSubmit after email activation.</p><button type="submit" id="contactSubmit">SEND MESSAGE <span>↗</span></button></div>
+</form>
+<div class="connect-bottom"><span>BUILT WITH CURIOSITY.</span><span>vortex_bk · DIGITAL ECOSYSTEM</span></div></div></section>
 </main>
 <footer class="wrap"><span>© <span id="year"></span> vortex_bk ECOSYSTEM</span><span>KEEP CREATING.</span></footer>
 <div id="appViewer" aria-hidden="true"><div class="viewerbar"><div class="viewerbrand" id="viewerTitle">vortex_bk / APPLICATION</div><div class="viewercontrols"><a id="openNewTab" href="#" target="_blank" rel="noopener">OPEN NEW TAB ↗</a><button id="closeViewer" type="button">← BACK TO VORTEX</button></div></div><div class="viewerhint" id="viewerHint">If this application does not load here, use OPEN NEW TAB.</div><iframe id="appFrame" title="VORTEX application" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -533,6 +564,43 @@ navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
  }
 })();
 
+// Contact form delivery through FormSubmit. The recipient must activate the first submission by email.
+(function(){
+ const form=document.getElementById('vortexContactForm');
+ if(!form)return;
+ const button=document.getElementById('contactSubmit');
+ const status=document.getElementById('contactFormStatus');
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  button.disabled=true;button.textContent='SENDING...';
+  status.textContent='Sending your message securely...';
+  try{
+   const payload=Object.fromEntries(new FormData(form).entries());
+   const response=await fetch('https://formsubmit.co/ajax/aazimbk1234@gmail.com',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(payload)
+   });
+   const result=await response.json();
+   if(String(result.success)==='true'){
+    form.reset();
+    status.textContent='Message sent. Thank you for reaching out!';
+   }else{
+    const message=String(result.message||'');
+    if(/activat/i.test(message)){
+     status.textContent='One-time setup: check aazimbk1234@gmail.com for FormSubmit’s activation email and click its confirmation link. Then try sending again.';
+    }else{
+     status.textContent=message||'Message could not be sent. Please try again later.';
+    }
+   }
+  }catch(error){
+   status.textContent='Connection issue. Please check your internet connection and try again.';
+  }finally{
+   button.disabled=false;button.innerHTML='SEND MESSAGE <span>↗</span>';
+  }
+ });
+})();
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body>
