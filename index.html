@@ -346,23 +346,20 @@ button,a{-webkit-tap-highlight-color:transparent}
 <section id="manifesto"><canvas id="matrixRain" aria-hidden="true"></canvas><div class="wrap manifesto"><h2>Not just applications.<br><span>A growing universe.</span></h2><div class="manifesto-copy"><p>Every project begins with a question: what could this become? vortex_bk is a place to test ideas, improve them and turn small experiments into useful tools.</p><p>The ecosystem will keep evolving as new features, experiences and projects take shape.</p></div></div></section>
 <section id="roadmap"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / The journey</div><h2>Always in progress.</h2></div><p>A living ecosystem, shaped one release at a time.</p></div><div class="timeline"><article class="milestone"><small>NOW / 01</small><h3>Build the foundations</h3><p>Launch the core VORTEX applications and bring them together.</p></article><article class="milestone"><small>NEXT / 02</small><h3>Connect experiences</h3><p>Improve the shared experience, navigation and product identity.</p></article><article class="milestone"><small>BEYOND / 03</small><h3>Keep expanding</h3><p>Explore new tools, creative workflows and connected features.</p></article></div></div></section>
 
-<section id="contact" class="connect-section"><div class="wrap"><div class="connect-top"><div class="eyebrow">06 / Let’s connect</div><h2>Have an idea?<br><span>Let’s make it real.</span></h2><p>Explore the projects, follow the journey or reach out through the VORTEX community. Every good build starts with a conversation.</p></div><div class="connect-grid"><a class="connect-card" href="https://github.com/vortexbk" target="_blank" rel="noopener"><span class="connect-symbol">⌘</span><small>CODE · PROJECTS · UPDATES</small><h3>GitHub</h3><p>Explore repositories and follow new releases.</p><b>VISIT PROFILE ↗</b></a><div class="connect-card connect-note"><span class="connect-symbol">✉</span><small>DIRECT CONTACT</small><h3>Email</h3><p>Send a message through the contact form below. Replies will go to the email address you provide.</p><b>CONTACT FORM · AVAILABLE BELOW</b></div><a class="connect-card" href="#apps"><span class="connect-symbol">◈</span><small>EXPLORE THE WORK</small><h3>Applications</h3><p>Step into the tools that make up the ecosystem.</p><b>EXPLORE APPS ↗</b></a></div><form class="vortex-contact-form" id="vortexContactForm" action="https://formsubmit.co/aazimbk1234@gmail.com" method="POST">
- <input type="hidden" name="_subject" value="New message from vortex_bk website">
- <input type="hidden" name="_template" value="table">
- <input type="hidden" name="_url" value="https://vortexbk.github.io/vortex_bk/">
- <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="contact-honey" style="display:none">
+<section id="contact" class="connect-section"><div class="wrap"><div class="connect-top"><div class="eyebrow">06 / Let’s connect</div><h2>Have an idea?<br><span>Let’s make it real.</span></h2><p>Explore the projects, follow the journey or reach out through the VORTEX community. Every good build starts with a conversation.</p></div><div class="connect-grid"><a class="connect-card" href="https://github.com/vortexbk" target="_blank" rel="noopener"><span class="connect-symbol">⌘</span><small>CODE · PROJECTS · UPDATES</small><h3>GitHub</h3><p>Explore repositories and follow new releases.</p><b>VISIT PROFILE ↗</b></a><div class="connect-card connect-note"><span class="connect-symbol">✉</span><small>DIRECT CONTACT</small><h3>Email</h3><p>Send a message through the contact form below. Replies will go to the email address you provide.</p><b>CONTACT FORM · AVAILABLE BELOW</b></div><a class="connect-card" href="#apps"><span class="connect-symbol">◈</span><small>EXPLORE THE WORK</small><h3>Applications</h3><p>Step into the tools that make up the ecosystem.</p><b>EXPLORE APPS ↗</b></a></div><form class="vortex-contact-form" id="vortexContactForm">
  <div class="contact-form-heading"><div><small>START A CONVERSATION</small><h3>Send a message.</h3></div><span>WE’LL GET BACK TO YOU</span></div>
  <div class="contact-fields">
   <label>Your name<input type="text" name="name" placeholder="Enter your name" maxlength="100" required></label>
   <label>Your email<input type="email" name="email" placeholder="you@example.com" maxlength="180" required></label>
   <label class="contact-message">Your message<textarea name="message" placeholder="Tell us what you have in mind..." rows="5" maxlength="5000" required></textarea></label>
  </div>
- <div class="contact-form-footer"><p id="contactFormStatus" role="status" aria-live="polite">Your message will be sent securely through FormSubmit after email activation.</p><button type="submit" id="contactSubmit">SEND MESSAGE <span>↗</span></button></div>
+ <div class="contact-form-footer"><p id="contactFormStatus" role="status" aria-live="polite">Your message will be sent securely. We will never display your email address.</p><button type="submit" id="contactSubmit">SEND MESSAGE <span>↗</span></button></div>
 </form>
 <div class="connect-bottom"><span>BUILT WITH CURIOSITY.</span><span>vortex_bk · DIGITAL ECOSYSTEM</span></div></div></section>
 </main>
 <footer class="wrap"><span>© <span id="year"></span> vortex_bk ECOSYSTEM</span><span>KEEP CREATING.</span></footer>
 <div id="appViewer" aria-hidden="true"><div class="viewerbar"><div class="viewerbrand" id="viewerTitle">vortex_bk / APPLICATION</div><div class="viewercontrols"><a id="openNewTab" href="#" target="_blank" rel="noopener">OPEN NEW TAB ↗</a><button id="closeViewer" type="button">← BACK TO VORTEX</button></div></div><div class="viewerhint" id="viewerHint">If this application does not load here, use OPEN NEW TAB.</div><iframe id="appFrame" title="VORTEX application" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 <script>
 
 // Always start the landing page at the top, never at a restored scroll position.
@@ -565,7 +562,37 @@ navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
  }
 })();
 
-// Contact form uses native POST to FormSubmit to avoid AJAX endpoint failures.
+// EmailJS contact delivery
+const vortexForm=document.getElementById('vortexContactForm');
+const vortexStatus=document.getElementById('contactFormStatus');
+const vortexSubmit=document.getElementById('contactSubmit');
+if(vortexForm && window.emailjs){
+ emailjs.init({publicKey:'2CAbJ-Dq-NxkhSEmt'});
+ vortexForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!vortexForm.reportValidity())return;
+  const originalLabel=vortexSubmit.innerHTML;
+  vortexSubmit.disabled=true;
+  vortexSubmit.textContent='SENDING...';
+  vortexStatus.textContent='Sending your message securely...';
+  vortexStatus.style.color='';
+  try{
+   await emailjs.sendForm('service_3r2djgg','template_zef8zf4',vortexForm);
+   vortexStatus.textContent='Message sent successfully. Thank you for contacting vortex_bk!';
+   vortexStatus.style.color='var(--green)';
+   vortexForm.reset();
+  }catch(error){
+   console.error('EmailJS contact error:',error);
+   vortexStatus.textContent='Message could not be sent. Please check the EmailJS service and template settings, then try again.';
+   vortexStatus.style.color='#ff9b9b';
+  }finally{
+   vortexSubmit.disabled=false;
+   vortexSubmit.innerHTML=originalLabel;
+  }
+ });
+}else if(vortexForm){
+ vortexStatus.textContent='Contact service could not load. Please refresh and try again.';
+}
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body>
